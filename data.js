@@ -225,6 +225,19 @@ const PORTFOLIO = {
       insight: "",
     },
     {
+      title: "공공 주소 검색 API 중단 대응",
+      context: "WDMS 운영 · 폭스바겐/아우디",
+      period: "2025.09",
+      role: "주말 긴급 대응",
+      tags: ["외부 API 장애", "업무 연속성"],
+      problem: "고객 등록 시 주소가 필수이고 주소는 공공 주소 검색 API로 입력받는데, 대전 국가정보자원관리원 화재로 API가 중단되면서 주말에 고객 등록을 할 수 없었습니다.",
+      cause: "",
+      solution: "일요일 오후 바로 출근해, 주소 검색 없이 주소를 직접 입력해 고객을 등록할 수 있도록 긴급 조치했습니다.",
+      solutionList: ["API 복구 후 주소 검색 방식으로 원복"],
+      result: "API가 복구되기 전까지 고객 등록 업무를 이어갈 수 있었습니다.",
+      insight: "",
+    },
+    {
       title: "회계 연동 실패 건 재전송",
       context: "WDMS · 더존 아마란스 회계 연동",
       role: "설계·개발",
@@ -241,10 +254,10 @@ const PORTFOLIO = {
     },
     {
       title: "가상계좌 중복 할당 방지",
-      context: "WDMS",
+      context: "WDMS · 폭스바겐/아우디 (KCP 미사용 딜러사)",
       role: "개발",
       tags: ["SELECT FOR UPDATE", "Oracle", "Spring Transaction"],
-      problem: "계약 시 가상계좌 풀에서 미사용 계좌를 선점하는데, 동시에 요청하면 같은 계좌가 여러 계약에 할당될 수 있었습니다.",
+      problem: "KCP를 쓰지 않는 딜러사는 계약 시 DMS 가상계좌 테이블에서 미사용 계좌를 선점하는 구조인데, 동시에 요청하면 같은 계좌가 여러 계약에 할당될 수 있었습니다.",
       cause: "",
       solution: "SELECT FOR UPDATE로 조회부터 선점까지를 한 트랜잭션에서 처리했고, 이후 다음을 개선했습니다.",
       solutionList: [
