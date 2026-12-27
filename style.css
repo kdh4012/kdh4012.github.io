@@ -200,7 +200,7 @@ button.icon-btn { cursor: pointer; padding: 0; font: inherit; }
 /* ---------- Print (브라우저 인쇄 → PDF 이력서) ---------- */
 @media print {
   :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #555; --border: #ddd; --accent: #1d4ed8; --tag-bg: #fff; }
-  .nav, .theme-btn, .footer, .icon-btn-sm { display: none; }
+  .nav, .theme-btn, .footer, .icon-btn-sm, .hero-links { display: none; } /* 인쇄물에는 링크 아이콘 불필요 */
   .hero { padding-top: 0; }
   /* 섹션 전체를 묶으면 긴 섹션(Experience)이 통째로 다음 쪽으로 밀려 빈 쪽이 생기므로
      작은 단위(카드·프로젝트)만 쪽 나눔을 막고, 제목은 본문과 떨어지지 않게 한다. */
@@ -208,6 +208,8 @@ button.icon-btn { cursor: pointer; padding: 0; font: inherit; }
   .section-title, .tl-head, .tl-summary { break-after: avoid; }
   .card, .skill, .tl-proj, .pj-list li { break-inside: avoid; }
   .skills { grid-template-columns: repeat(5, 1fr); } /* 인쇄 시 한 줄로 */
+  #experience { break-before: page; }          /* 1쪽은 요약, 2쪽부터 경력 */
+  #education, .tl-item > .tl-head { break-inside: avoid; }
   .card:hover { transform: none; }
 }
 
