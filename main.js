@@ -53,6 +53,25 @@
       .join("");
   } else hideSection("highlights");
 
+  // ---------- Projects (상단 한 줄 요약) ----------
+  // experience[].projects 를 그대로 사용하므로 데이터는 한 곳에서만 관리한다.
+  // 각 줄은 아래 Experience 의 해당 프로젝트(#pj-회사순번-프로젝트순번)로 이동한다.
+  const pjList = (d.experience || []).flatMap((e, ei) =>
+    (e.projects || []).map((pj, pi) => ({ ...pj, anchor: `pj-${ei}-${pi}` }))
+  );
+  if (pjList.length) {
+    $("projects-body").innerHTML = pjList
+      .map(
+        (pj) => `
+      <li><a class="pj-row" href="#${pj.anchor}">
+        <span class="period">${esc(pj.period)}</span>
+        <strong>${esc(pj.title)}</strong>
+        <span class="pj-brief">${esc(pj.brief || pj.role)}</span>
+      </a></li>`
+      )
+      .join("");
+  } else hideSection("projects");
+
   // ---------- About ----------
   if (d.about?.length) $("about-body").innerHTML = d.about.map((t) => `<p>${esc(t)}</p>`).join("");
   else hideSection("about");
@@ -101,8 +120,8 @@
     arr?.length ? `<ul class="bullets">${arr.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : "";
 
   // 회사 하위 프로젝트 1건 렌더링 (빈 값은 출력하지 않음)
-  const expProject = (pj) => `
-      <div class="tl-proj">
+  const expProject = (pj, anchor) => `
+      <div class="tl-proj" id="${anchor}">
         <div class="tl-head">
           <h4>${esc(pj.title)}${pj.role ? ` <span class="muted">· ${esc(pj.role)}</span>` : ""}</h4>
           <span class="period">${esc(pj.period)}</span>
@@ -115,7 +134,7 @@
   if (d.experience?.length) {
     $("experience-body").innerHTML = d.experience
       .map(
-        (e) => `
+        (e, ei) => `
       <li class="tl-item">
         <div class="tl-head">
           <h3>${esc(e.company)} <span class="muted">· ${esc(e.role)}</span></h3>
@@ -124,7 +143,7 @@
         ${e.summary ? `<p class="tl-summary">${esc(e.summary)}</p>` : ""}
         ${bullets(e.achievements)}
         <div class="tags">${tags(e.stack)}</div>
-        ${e.projects?.length ? `<div class="tl-projects">${e.projects.map(expProject).join("")}</div>` : ""}
+        ${e.projects?.length ? `<div class="tl-projects">${e.projects.map((pj, pi) => expProject(pj, `pj-${ei}-${pi}`)).join("")}</div>` : ""}
       </li>`
       )
       .join("");
