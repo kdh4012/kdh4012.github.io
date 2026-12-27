@@ -83,38 +83,6 @@
       .join("");
   } else hideSection("skills");
 
-  // ---------- Sales Flow ----------
-  const sf = d.salesFlow;
-  if (sf?.steps?.length) {
-    const pt = sf.purchaseTypes;
-    // 품의 단계 아래 구매유형 비교표 (선택)
-    const ptTable = pt?.rows?.length
-      ? `<div class="sf-table-wrap">
-          <h3 class="sub-title">${esc(pt.title)}</h3>
-          <table class="sf-table">
-            <thead><tr>${pt.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-            <tbody>${pt.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
-          </table>
-        </div>`
-      : "";
-    // 단계 카드 공통 렌더링 (번호는 CSS counter, related 는 번호 없음)
-    const sfCard = (s, cls) => `
-          <li class="${cls}">
-            <div class="sf-head"><strong>${esc(s.title)}</strong>${s.module ? `<span class="tag">${esc(s.module)}</span>` : ""}</div>
-            <p>${esc(s.desc)}</p>
-          </li>`;
-    const rel = sf.related;
-    const relHtml = rel?.items?.length
-      ? `<h3 class="sub-title sf-sub">${esc(rel.title)}</h3>
-         <ul class="sf-steps sf-related">${rel.items.map((s) => sfCard(s, "sf-step sf-step-plain")).join("")}</ul>`
-      : "";
-    $("salesflow-body").innerHTML = `
-      ${sf.intro ? `<p class="sf-intro">${esc(sf.intro)}</p>` : ""}
-      <ol class="sf-steps">${sf.steps.map((s) => sfCard(s, "sf-step")).join("")}</ol>
-      ${relHtml}
-      ${ptTable}`;
-  } else hideSection("salesflow");
-
   // ---------- Experience ----------
   const bullets = (arr) =>
     arr?.length ? `<ul class="bullets">${arr.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : "";

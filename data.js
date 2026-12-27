@@ -39,37 +39,6 @@ const PORTFOLIO = {
   ],
 
   /**
-   * salesFlow: 고객 등록 → 인도까지 담당한 Sales 업무 흐름
-   *  - steps[].module: 해당 단계를 처리하는 모듈 (태그로 표시)
-   *  - related: 품의 단계에서 함께 처리하는 업무 (번호 없이 표시, 선택)
-   *  - purchaseTypes: 구매유형 비교표 (rows 를 비우면 숨김)
-   */
-  salesFlow: {
-    intro: "폭스바겐/아우디 구축에서 개발에 참여한 수입차 판매 전 과정입니다. (고객·수납 중심, 일부 단계는 타 인원 담당)",
-    steps: [
-      { title: "고객 등록", module: "고객", desc: "고객 정보 입력, 본인인증, 시승·고지·마케팅 동의서 수령" },
-      { title: "판매기회 등록", module: "고객", desc: "계약·시승·견적의 선행 절차로 유입경로 등 영업 정보 등록" },
-      { title: "계약 등록", module: "계약", desc: "고객·차량 정보로 계약서 작성 (대금 지급, 인도, 해지 조항)" },
-      { title: "품의 등록·승인", module: "계약", desc: "명의자, 차량 배정, 구매유형(현금·할부·렌트·리스), 수납, 프로모션 등록 후 승인" },
-      { title: "매매계약서 서명", module: "계약", desc: "확정된 품의 내용으로 고객 서명" },
-      { title: "매출 확정", module: "매출", desc: "매출 확정 후 회계 시스템으로 전송" },
-      { title: "세금계산서 발행", module: "매출", desc: "고객 교부 및 매출세액·법인세 신고 증빙" },
-      { title: "제작증 발행", module: "인도", desc: "차대번호·제원 정보를 국토부 전산에 등록" },
-      { title: "차량등록증 등록", module: "인도", desc: "지자체에서 발급받은 등록증·번호판 정보 등록" },
-      { title: "하자고지 서명", module: "인도", desc: "자동차관리법에 따른 인도 전 하자 고지 및 확인 서명" },
-      { title: "인수 서명", module: "인도", desc: "차량·키·등록증 확인 후 인수증 서명, 인도 완료" },
-    ],
-    related: {
-      title: "품의 단계에서 함께 처리",
-      items: [
-        { title: "수납", module: "수납", desc: "입금·지급을 직접 등록하거나 PG(KCP) 결제 통보로 자동 등록, 확정 건은 회계 시스템으로 전송" },
-        { title: "프로모션", module: "프로모션", desc: "KR·딜러 프로모션 등록·승인, 승인 건은 브랜드 시스템(폭스바겐/아우디 SLS, BMW/MINI CSM)으로 전송" },
-      ],
-    },
-    purchaseTypes: { title: "", head: [], rows: [] },
-  },
-
-  /**
    * experience[].projects: 회사 안에서 수행한 프로젝트 (최신순)
    *  - title / role / period / summary / achievements / stack(키워드 태그)
    */
