@@ -32,7 +32,7 @@ const PORTFOLIO = {
 
   skills: [
     { category: "Language", items: ["Java", "SQL", "JavaScript"] },
-    { category: "Backend", items: ["Spring Framework", "MyBatis"] },
+    { category: "Backend", items: ["Spring Boot", "Spring Framework", "MyBatis"] },
     { category: "Frontend", items: ["JSP", "jQuery", "Kendo UI"] },
     { category: "Database", items: ["Oracle", "Tibero", "Redis"] },
     { category: "Etc", items: ["WebSocket(STOMP)", "Git", "IntelliJ", "Scouter"] },
@@ -53,7 +53,7 @@ const PORTFOLIO = {
         "BMW/MINI·폭스바겐/아우디 기준 20개 딜러사, 329개 지점, 영업 사용자 2,400여 명 규모 (현재 기준)",
         "회계(더존 아마란스·SBO), PG(KCP), 프로모션·정산(SLS·CSM), 외부 CRM(OneX), 본인인증, 국세청 API 연동",
       ],
-      stack: ["Java", "Spring Framework", "MyBatis", "Oracle", "JSP", "jQuery", "Kendo UI"],
+      stack: ["Java", "Spring Boot", "MyBatis", "Oracle", "JSP", "jQuery", "Kendo UI"],
 
       projects: [
         {
@@ -133,7 +133,7 @@ const PORTFOLIO = {
           title: "롯데오토케어 순회정비 서비스",
           brief: "서비스 개발, Oracle → Tibero 전환", // 상단 프로젝트 요약용 한 줄
           role: "개발",
-          period: "2021.01 – 2021.12",
+          period: "2021.01 – 2021.11",
           summary: "",
           // TODO: Tibero 전환 시 수정한 내용, 순회정비 기능 단위 보강
           achievements: [
